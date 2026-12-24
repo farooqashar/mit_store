@@ -3,6 +3,7 @@ import { CartService } from '../cart.service';
 
 @Component({
   selector: 'app-shipping',
+  standalone: false,
   templateUrl: './shipping.component.html',
   styleUrls: ['./shipping.component.css']
 })
