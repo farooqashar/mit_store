@@ -1,17 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { CartService } from '../cart.service';
 import { FormBuilder } from '@angular/forms';
-import firebase from "firebase/app";
-import { AngularFirestore } from '@angular/fire/firestore';
+import { Firestore } from '@angular/fire/firestore';
+import { collection, doc, setDoc } from 'firebase/firestore';
 import { Product } from "../product";
 @Component({
   selector: 'app-cart',
+  standalone: false,
   templateUrl: './cart.component.html',
   styleUrls: ['./cart.component.css']
 })
 export class CartComponent implements OnInit {
 
-  constructor(private store: AngularFirestore,private cartService:CartService, private formBuilder:FormBuilder) { }
+  constructor(private store: Firestore,private cartService:CartService, private formBuilder:FormBuilder) { }
 
   products =  this.cartService.getProducts();
 
@@ -36,7 +37,10 @@ export class CartComponent implements OnInit {
   onSubmit(): void {
 
     window.alert('Your order has been submitted!');
-    this.store.collection('buyers').doc(this.checkoutForm.value.first_name).set({"purchased products": this.newProductsData,"buyer information": this.checkoutForm.value});
+    const buyers = collection(this.store, 'buyers');
+    const firstName = this.checkoutForm.value.first_name;
+    const buyer = firstName == null ? doc(buyers) : doc(buyers, firstName);
+    void setDoc(buyer, {"purchased products": this.newProductsData,"buyer information": this.checkoutForm.value});
     this.products = this.cartService.clearCart();
     this.checkoutForm.reset();
   }

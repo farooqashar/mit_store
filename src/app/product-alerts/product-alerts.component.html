@@ -1,3 +1,5 @@
-<h3 *ngIf="product && product.price == 0.00">
+@if (product && product.price == 0.00) {
+<h3>
      FREE product!
 </h3>
+}

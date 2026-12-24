@@ -1,6 +1,6 @@
 # MitStore
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.1.1.
+Install dependencies with `npm ci` using Node.js 22.22.3+ (22.x) or 24.15.0+ (24.x).
 
 ## Development server
 
@@ -12,7 +12,9 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build` to build the project. Vercel and Firebase Hosting serve the build artifacts from `dist/mit-store`.
+
+To deploy to Firebase Hosting, build first and run `npx firebase-tools@16 deploy --only hosting` using an authorized Firebase account.
 
 ## Running unit tests
 

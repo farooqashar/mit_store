@@ -1,4 +1,9 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Firestore } from '@angular/fire/firestore';
+import { ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
 import { CartComponent } from './cart.component';
 
@@ -8,7 +13,9 @@ describe('CartComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CartComponent ]
+      declarations: [ CartComponent ],
+      imports: [ReactiveFormsModule, RouterModule.forRoot([])],
+      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: Firestore, useValue: {} }]
     })
     .compileComponents();
   });

@@ -6,6 +6,7 @@ import { CartService } from '../cart.service';
 
 @Component({
   selector: 'app-product-details',
+  standalone: false,
   templateUrl: './product-details.component.html',
   styleUrls: ['./product-details.component.css']
 })

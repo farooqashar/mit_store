@@ -1,31 +1,16 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-</head>
-
-<!-- The core Firebase JS SDK is always required and must be listed first -->
-<script src="/__/firebase/8.7.1/firebase-app.js"></script>
-
-<!-- TODO: Add SDKs for Firebase products that you want to use
-     https://firebase.google.com/docs/web/setup#available-libraries -->
-
-<!-- Initialize Firebase -->
-<script src="/__/firebase/init.js"></script>
-
-<body>
-
     <h2>My Cart</h2>
 
     <h3>
         <a routerLink="/shipping">Click for Shipping Prices</a>
     </h3>
     
-    <div class="cart-item" *ngFor="let product of products">
+    @for (product of products; track $index) {
+    <div class="cart-item">
       <span>{{ product.name }}</span>
       <span>{{ product.price | currency }}</span>
       <span>QTY: 1</span>
     </div>
+    }
 
     <p>Please enter your information and click <code>Purchase</code> in order to complete this order.</p>
     
@@ -73,6 +58,3 @@
       </form>
     
       <h1 id = "confirmation"></h1>
-    
-</body>
-</html>
