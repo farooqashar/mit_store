@@ -16,7 +16,6 @@ export class CartComponent implements OnInit {
 
   products =  this.cartService.getProducts();
 
-  newProductsData = this.products.map((product:Product) => product.name);
   all_prices = this.products.map((product:Product) => product.price);
   total = this.all_prices.reduce((a:number,b:number) => a + b,0)
 
@@ -35,12 +34,15 @@ export class CartComponent implements OnInit {
   });
 
   onSubmit(): void {
+    const firstName = this.checkoutForm.value.first_name;
+    if (this.products.length === 0 || !firstName?.trim()) {
+      return;
+    }
 
     window.alert('Your order has been submitted!');
     const buyers = collection(this.store, 'buyers');
-    const firstName = this.checkoutForm.value.first_name;
-    const buyer = firstName == null ? doc(buyers) : doc(buyers, firstName);
-    void setDoc(buyer, {"purchased products": this.newProductsData,"buyer information": this.checkoutForm.value});
+    const buyer = doc(buyers, firstName);
+    void setDoc(buyer, {"purchased products": this.products.map(product => product.name),"buyer information": this.checkoutForm.value});
     this.products = this.cartService.clearCart();
     this.checkoutForm.reset();
   }
