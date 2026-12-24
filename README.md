@@ -1,6 +1,6 @@
 # MitStore
 
-Install dependencies with `npm ci` using Node.js 22.22.3+ (22.x) or 24.15.0+ (24.x).
+Install dependencies with `npm ci` using Node.js 24.15.0+ (24.x) or 26.0.0+.
 
 ## Development server
 
